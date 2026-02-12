@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>AL HABIB BANK ATM</title>
+
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: Arial, sans-serif;
+            background: linear-gradient(to right, #0f2027, #203a43, #2c5364);
+        }
+
+        .atm {
+            width: 360px;
+            background: #111827;
+            color: white;
+            padding: 25px;
+            margin: 100px auto;
+            border-radius: 15px;
+            text-align: center;
+            box-shadow: 0 0 25px black;
+        }
+
+        .bank-name {
+            font-size: 20px;
+            font-weight: bold;
+            color: #22c55e;
+            margin-bottom: 10px;
+        }
+
+        h1 {
+            margin-bottom: 20px;
+            color: #38bdf8;
+        }
+
+        label {
+            display: block;
+            margin-top: 10px;
+            text-align: left;
+        }
+
+        input {
+            width: 100%;
+            padding: 10px;
+            margin-top: 5px;
+            border-radius: 5px;
+            border: none;
+            outline: none;
+        }
+
+        button {
+            width: 100%;
+            padding: 12px;
+            margin-top: 10px;
+            background: #2563eb;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 15px;
+        }
+
+        button:hover {
+            background: #1e40af;
+        }
+
+        .buttons {
+            margin-top: 15px;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="atm">
+    
+    <div class="bank-name">AL HABIB BANK</div>
+    <h1>ATM MACHINE</h1>
+
+    <label>Enter PIN</label>
+    <input type="password" id="pin" placeholder="****">
+
+    <button onclick="login()">Login</button>
+
+    <div class="buttons">
+        <button onclick="checkBalance()">Check Balance</button>
+        <button onclick="withdrawMoney()">Withdraw</button>
+        <button onclick="depositMoney()">Deposit</button>
+        <button onclick="exitATM()">Exit</button>
+    </div>
+</div>
+
+<script>
+    let balance = 10000;
+    let correctPin = "1234";
+    let isLoggedIn = false;
+
+    function login() {
+        let pin = document.getElementById("pin").value;
+
+        if (pin === correctPin) {
+            isLoggedIn = true;
+            alert("Welcome to AL HABIB BANK ATM\nLogin Successful");
+        } else {
+            alert("Wrong PIN");
+        }
+    }
+
+    function checkBalance() {
+        if (!isLoggedIn) {
+            alert("Please login first");
+            return;
+        }
+        alert("AL HABIB BANK\nYour Balance is: " + balance);
+    }
+
+    function withdrawMoney() {
+        if (!isLoggedIn) {
+            alert("Please login first");
+            return;
+        }
+
+        let amount = 1000;
+
+        if (amount <= balance) {
+            balance -= amount;
+            alert("Withdraw Successful\nRemaining Balance: " + balance);
+        } else {
+            alert("Insufficient Balance");
+        }
+    }
+
+    function depositMoney() {
+        if (!isLoggedIn) {
+            alert("Please login first");
+            return;
+        }
+
+        let amount = 2000;
+        balance += amount;
+        alert("Deposit Successful\nNew Balance: " + balance);
+    }
+
+    function exitATM() {
+        alert("Thank you for using AL HABIB BANK ATM");
+        location.reload();
+    }
+</script>
+
+</body>
+</html>

@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Unit Converter</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family: 'Segoe UI', sans-serif;
+}
+
+body{
+    min-height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    background:linear-gradient(135deg,#e3f2fd,#fce4ec);
+    padding:20px;
+}
+
+.container{
+    background:#ffffff;
+    padding:30px;
+    border-radius:15px;
+    width:100%;
+    max-width:450px;
+    box-shadow:0 15px 35px rgba(0,0,0,0.1);
+}
+
+h1{
+    text-align:center;
+    margin-bottom:20px;
+    font-weight:bold;
+    color:#2c3e50;
+}
+
+.select-group,
+.input-group{
+    margin-bottom:15px;
+}
+
+label{
+    font-weight:600;
+    display:block;
+    margin-bottom:5px;
+    color:#34495e;
+}
+
+select,
+input{
+    width:100%;
+    padding:10px;
+    border-radius:8px;
+    border:1px solid #ccc;
+    font-size:16px;
+}
+
+button{
+    width:100%;
+    padding:12px;
+    border:none;
+    border-radius:8px;
+    background:#4a90e2;
+    color:white;
+    font-size:16px;
+    cursor:pointer;
+    transition:0.3s;
+}
+
+button:hover{
+    background:#357abd;
+}
+
+.result{
+    margin-top:15px;
+    padding:12px;
+    background:#f1f8ff;
+    border-radius:8px;
+    font-weight:bold;
+    text-align:center;
+    color:#2c3e50;
+}
+
+/* Responsive */
+@media(max-width:500px){
+    .container{
+        padding:20px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+    <h1>Unit Converter</h1>
+
+    <div class="select-group">
+        <label>Conversion Type</label>
+        <select id="conversionType" onchange="updateUnits()">
+            <option value="length">Length</option>
+            <option value="weight">Weight</option>
+            <option value="temperature">Temperature</option>
+        </select>
+    </div>
+
+    <div class="input-group">
+        <label>Enter Value</label>
+        <input type="number" id="inputValue" placeholder="Enter value">
+    </div>
+
+    <div class="select-group">
+        <label>From</label>
+        <select id="fromUnit"></select>
+    </div>
+
+    <div class="select-group">
+        <label>To</label>
+        <select id="toUnit"></select>
+    </div>
+
+    <button onclick="convert()">Convert</button>
+
+    <div class="result" id="result">Result will appear here</div>
+</div>
+
+<script>
+
+const units = {
+    length: ["Meters","Kilometers","Miles","Feet"],
+    weight: ["Kilograms","Grams","Pounds"],
+    temperature: ["Celsius","Fahrenheit","Kelvin"]
+};
+
+function updateUnits(){
+    let type = document.getElementById("conversionType").value;
+    let from = document.getElementById("fromUnit");
+    let to = document.getElementById("toUnit");
+
+    from.innerHTML = "";
+    to.innerHTML = "";
+
+    units[type].forEach(unit=>{
+        from.innerHTML += `<option>${unit}</option>`;
+        to.innerHTML += `<option>${unit}</option>`;
+    });
+}
+
+updateUnits();
+
+function convert(){
+    let type = document.getElementById("conversionType").value;
+    let value = parseFloat(document.getElementById("inputValue").value);
+    let from = document.getElementById("fromUnit").value;
+    let to = document.getElementById("toUnit").value;
+    let result;
+
+    if(isNaN(value)){
+        document.getElementById("result").innerText = "Please enter valid number";
+        return;
+    }
+
+    // LENGTH
+    if(type === "length"){
+        if(from === "Meters" && to === "Kilometers") result = value / 1000;
+        else if(from === "Kilometers" && to === "Meters") result = value * 1000;
+        else if(from === "Meters" && to === "Miles") result = value * 0.000621371;
+        else if(from === "Miles" && to === "Meters") result = value / 0.000621371;
+        else if(from === "Feet" && to === "Meters") result = value * 0.3048;
+        else if(from === "Meters" && to === "Feet") result = value / 0.3048;
+        else result = value;
+    }
+
+    // WEIGHT
+    else if(type === "weight"){
+        if(from === "Kilograms" && to === "Grams") result = value * 1000;
+        else if(from === "Grams" && to === "Kilograms") result = value / 1000;
+        else if(from === "Kilograms" && to === "Pounds") result = value * 2.20462;
+        else if(from === "Pounds" && to === "Kilograms") result = value / 2.20462;
+        else result = value;
+    }
+
+    // TEMPERATURE
+    else if(type === "temperature"){
+        if(from === "Celsius" && to === "Fahrenheit") result = (value * 9/5) + 32;
+        else if(from === "Fahrenheit" && to === "Celsius") result = (value - 32) * 5/9;
+        else if(from === "Celsius" && to === "Kelvin") result = value + 273.15;
+        else if(from === "Kelvin" && to === "Celsius") result = value - 273.15;
+        else result = value;
+    }
+
+    document.getElementById("result").innerText = value + " " + from + " = " + result.toFixed(4) + " " + to;
+}
+
+</script>
+
+</body>
+</html>

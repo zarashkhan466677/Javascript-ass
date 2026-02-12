@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Calculator</title>
+    <style>
+        *{
+            margin:0;
+            padding:0;
+            box-sizing:border-box;
+            font-family: Arial, Helvetica, sans-serif;
+        }
+        body{
+            height:100vh;
+            display:flex;
+            justify-content:center;
+            align-items:center;
+            background:linear-gradient(135deg,#4B0082,#ff9800);
+        }
+        .calculator{
+            background:#ffffff;
+            padding:20px;
+            border-radius:15px;
+            width:320px;
+            box-shadow:0 15px 35px rgba(0,0,0,0.3);
+        }
+        .display{
+            width:100%;
+            height:60px;
+            background:#f2f2f2;
+            border-radius:10px;
+            margin-bottom:15px;
+            text-align:right;
+            font-size:26px;
+            padding:10px;
+            color:#555;
+            display:flex;
+            align-items:center;
+            justify-content:flex-end;
+        }
+        .buttons{
+            display:grid;
+            grid-template-columns:repeat(4,1fr);
+            gap:10px;
+        }
+        .btn{
+            height:55px;
+            border-radius:10px;
+            display:flex;
+            align-items:center;
+            justify-content:center;
+            font-size:18px;
+            cursor:pointer;
+            background:#e0e0e0;
+            transition:0.2s;
+        }
+        .btn:hover{
+            background:#d5d5d5;
+        }
+        .operator{
+            background:#4B0082;
+            color:#fff;
+        }
+        .operator:hover{
+            background:#3a0066;
+        }
+        .equal{
+            background:#ff9800;
+            color:#fff;
+            grid-column:span 2;
+        }
+        .equal:hover{
+            background:#fb8c00;
+        }
+        .clear{
+            background:#f44336;
+            color:#fff;
+        }
+        .clear:hover{
+            background:#d32f2f;
+        }
+        .note{
+            margin-top:10px;
+            font-size:12px;
+            text-align:center;
+            color:#888;
+        }
+    </style>
+</head>
+<body>
+
+<div class="calculator">
+    <div class="display">0</div>
+
+    <div class="buttons">
+        <div class="btn clear">C</div>
+        <div class="btn">/</div>
+        <div class="btn">*</div>
+        <div class="btn operator">-</div>
+
+        <div class="btn">7</div>
+        <div class="btn">8</div>
+        <div class="btn">9</div>
+        <div class="btn operator">+</div>
+
+        <div class="btn">4</div>
+        <div class="btn">5</div>
+        <div class="btn">6</div>
+        <div class="btn">.</div>
+
+        <div class="btn">1</div>
+        <div class="btn">2</div>
+        <div class="btn">3</div>
+        <div class="btn equal">=</div>
+
+        <div class="btn">0</div>
+        <div class="btn">00</div>
+
+        <script>
+const display = document.querySelector(".display");
+const buttons = document.querySelectorAll(".btn");
+
+let currentInput = "";
+
+buttons.forEach(button => {
+    button.addEventListener("click", () => {
+        let value = button.innerText;
+
+        // Clear Button
+        if (value === "C") {
+            currentInput = "";
+            display.innerText = "0";
+        }
+
+        // Equal Button
+        else if (value === "=") {
+            try {
+                currentInput = eval(currentInput).toString();
+                display.innerText = currentInput;
+            } catch {
+                display.innerText = "Error";
+                currentInput = "";
+            }
+        }
+
+        // Normal Buttons (Numbers & Operators)
+        else {
+            currentInput += value;
+            display.innerText = currentInput;
+        }
+    });
+});
+</script>
+
+    
+
+</body>
+</html>
